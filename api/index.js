@@ -26,6 +26,15 @@ module.exports = (req, res) => {
     res.statusCode = 200;
     return res.end();
   }
+  // Vercel attaches the function file path (e.g. `/api/index.js`) to
+  // the request URL.  Strip this prefix so that the Stremio router
+  // receives the canonical path (e.g. `/manifest.json`).  Without
+  // this rewrite the router would treat `/api/index.js/manifest.json`
+  // as an unknown route and return 404.
+  if (req.url.startsWith('/api/')) {
+    req.url = req.url.replace(/^\/api\/index\.js/, '').replace(/^\/api/, '');
+    if (req.url === '') req.url = '/';
+  }
   // Delegate handling of the request to the Stremio router.  If no
   // route matches, the callback is invoked.  We return a 404 to
   // indicate that the resource is not available.

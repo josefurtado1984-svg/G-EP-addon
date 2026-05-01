@@ -28,7 +28,9 @@ const manifest = {
   logo: 'https://www.eporner.com/favicon.ico',
   resources: ['catalog', 'meta', 'stream'],
   types: ['movie'],
-  idPrefixes: ['ep'],
+  // Do not restrict id prefixes so that Stremio will call the meta and
+  // stream handlers for any ID returned by our catalog.  When this
+  // property is omitted, the add‑on applies to all IDs.
   catalogs: [
     {
       type: 'movie',
