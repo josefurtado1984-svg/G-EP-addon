@@ -1,22 +1,9 @@
 {
   "version": 2,
   "builds": [
-    {
-      "src": "api/index.ts",
-      "use": "@vercel/node"
-    }
+    { "src": "api/index.js", "use": "@vercel/node" }
   ],
   "routes": [
-    {
-      "src": "/(.*)",
-      "dest": "/api/index.ts"
-    }
-  ],
-  "env": {
-    "NODE_OPTIONS": "--dns-result-order=ipv4first",
-    "EPORNER_QUERY": "gay",
-    "EPORNER_PER_PAGE": "24",
-    "EPORNER_THUMBSIZE": "big",
-    "EPORNER_TIMEOUT_MS": "20000"
-  }
+    { "src": "/(.*)", "dest": "api/index.js" }
+  ]
 }
