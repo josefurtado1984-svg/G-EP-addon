@@ -4,17 +4,10 @@
     { "src": "api/index.js", "use": "@vercel/node" }
   ],
   "routes": [
-    // Directly map the manifest endpoint to the API.  Without this rule
-    // some deployments may not forward `/manifest.json` correctly.
-    { "src": "/manifest\.json", "dest": "api/index.js" },
-    // Forward all catalog, meta and stream requests to the API function.  The
-    // patterns include nested paths and ensure that Stremio protocol
-    // routes are handled by the same handler.
+    { "src": "/manifest\\.json", "dest": "api/index.js" },
     { "src": "/catalog/.*", "dest": "api/index.js" },
     { "src": "/meta/.*", "dest": "api/index.js" },
     { "src": "/stream/.*", "dest": "api/index.js" },
-    // Fallback: forward any other request to the API.  This catch‑all
-    // ensures that unexpected routes are still handled gracefully.
     { "src": "/(.*)", "dest": "api/index.js" }
   ]
 }
